@@ -106,6 +106,16 @@ nav .handle:hover b{color:var(--hot)}
 .player{position:fixed;inset:0;z-index:100;background:rgba(30,15,35,.82);display:none;place-items:center;padding:20px}
 .player.open{display:grid}
 .player video{max-width:min(92vw,1100px);max-height:86vh;border-radius:18px;background:#000;box-shadow:0 30px 60px -20px #000a}
+/* clapperboard cursor while the mouse button is pressed */
+html.clap,html.clap *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23ff4fa0' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='15' width='26' height='14' rx='2' fill='%23111'/%3E%3Cg transform='rotate(-16 3 14)'%3E%3Crect x='3' y='9' width='26' height='5' fill='%23fff'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23111' transform='rotate(-16 3 14)'%3E%3Cpath d='M7 9h4l-3 5H4zM15 9h4l-3 5h-4zM23 9h4l-3 5h-4z'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M4 16h24v3H4z'/%3E%3Cpath fill='%23111' d='M8 16h4l-2 3H6zM16 16h4l-2 3h-4zM24 16h4l-2 3h-4z'/%3E%3C/svg%3E") 4 10,pointer!important}
+.player .box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:94vh;max-width:100%}
+.player.ig .box{width:min(88vw,420px)}
+.player .bar{width:100%}
+.player iframe{display:none;width:100%;height:min(80vh,760px);border:0;border-radius:18px;background:#fff;box-shadow:0 30px 60px -20px #000a}
+.player.ig video{display:none}.player.ig iframe{display:block}
+.player .bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.player .bar a,.player .bar button{font:600 15px Rubik,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.player .ext{display:none!important}.player.ig .ext{display:inline-flex!important}
 .player .x{position:absolute;top:16px;left:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
 
 /* offer */
@@ -367,7 +377,7 @@ const card=a=>a.v?`
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
   </a>`:`
-  <a class="vid" href="https://www.instagram.com/${a.p?'p':'reel'}/${a.id}/" target="_blank" rel="noopener">
+  <a class="vid" href="https://www.instagram.com/${a.p?'p':'reel'}/${a.id}/" data-ig="${a.p?'p':'reel'}/${a.id}" data-title="${a.title.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" aria-haspopup="dialog">
     <img src="img/${a.img||a.id}.jpg" alt="" loading="lazy"${a.z?` style="transform:scale(${a.z})"`:''}>
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
@@ -379,18 +389,33 @@ document.getElementById('ugcgrid').innerHTML=ugc.map(card).join('');
 const h1=document.querySelector('.hero h1'),hd=document.querySelector('.hero .head');
 const fitEmo=()=>{h1.className='inl';if(innerWidth>820)return;const e=h1.querySelector('.emo').getBoundingClientRect(),i=hd.getBoundingClientRect();if(e.left<i.right+6)h1.className='top'};
 fitEmo();addEventListener('resize',fitEmo);document.fonts&&document.fonts.ready.then(fitEmo);
+{let ct;const de=document.documentElement;
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;clearTimeout(ct);de.classList.add('clap')});
+addEventListener('pointerup',()=>{ct=setTimeout(()=>de.classList.remove('clap'),220)})}
 const pl=document.createElement('div');pl.className='player';pl.setAttribute('role','dialog');pl.setAttribute('aria-modal','true');
-pl.innerHTML='<button class="x" aria-label="סגירה">×</button><video controls playsinline></video>';document.body.append(pl);
-const pv=pl.querySelector('video');
-let plFrom=null;
+pl.innerHTML='<button class="x" aria-label="סגירה">×</button><div class="box"><video controls playsinline></video><iframe title="סרטון מאינסטגרם" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="bar"><button class="cp" type="button">העתקת קישור לסרטון</button><a class="ext" target="_blank" rel="noopener">לצפייה באינסטגרם</a></div></div>';document.body.append(pl);
+const pv=pl.querySelector('video'),pf=pl.querySelector('iframe'),pe=pl.querySelector('.ext'),pc=pl.querySelector('.cp');
+let plFrom=null,plKey='',plHash='';
+// key for the share link: the local video name, or the Instagram post id
+const keyOf=a=>a.dataset.ig?a.dataset.ig.split('/')[1]:a.dataset.v.split('/').pop().replace('.mp4','');
 const setInert=o=>document.querySelectorAll('body>:not(.player):not(script)').forEach(e=>{e.inert=o});
-const openPl=a=>{plFrom=a;pl.setAttribute('aria-label','סרטון: '+a.dataset.title);pv.setAttribute('aria-label',a.dataset.title);pv.src=a.dataset.v;pl.classList.add('open');setInert(true);pv.play().catch(()=>{});pl.querySelector('.x').focus()};
-const closePl=()=>{pv.pause();pv.removeAttribute('src');pv.load();pl.classList.remove('open');setInert(false);if(plFrom)plFrom.focus({preventScroll:true});plFrom=null};
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();openPl(a)});
+const openPl=a=>{plFrom=a;plKey=keyOf(a);pl.setAttribute('aria-label','סרטון: '+a.dataset.title);
+  if(a.dataset.ig){pl.classList.add('ig');pf.src=`https://www.instagram.com/${a.dataset.ig}/embed/`;pe.href=a.href}
+  else{pl.classList.remove('ig');pv.setAttribute('aria-label',a.dataset.title);pv.src=a.dataset.v;pv.play().catch(()=>{})}
+  pl.classList.add('open');setInert(true);pc.textContent='העתקת קישור לסרטון';
+  plHash=location.hash;history.replaceState(null,'',location.pathname+location.search+'#v='+plKey);
+  pl.querySelector('.x').focus()};
+const closePl=()=>{pv.pause();pv.removeAttribute('src');pv.load();pf.removeAttribute('src');pl.classList.remove('open','ig');setInert(false);
+  history.replaceState(null,'',location.pathname+location.search+(/^#v=/.test(plHash)?'':plHash));
+  if(plFrom)plFrom.focus({preventScroll:true});plFrom=null};
+pc.addEventListener('click',async()=>{const u=location.origin+location.pathname+'#v='+plKey;
+  try{await navigator.clipboard.writeText(u);pc.textContent='הקישור הועתק ✓'}catch{pc.textContent=u}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-v],a[data-ig]');if(!a||pl.contains(a))return;e.preventDefault();openPl(a)});
 pl.addEventListener('click',e=>{if(e.target===pl||e.target.closest('.x'))closePl()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pl.classList.contains('open'))closePl()});
 const dl=(location.hash+location.search).match(/[#?&]v=([\w-]+)/);
-if(dl&&document.querySelector(`a[data-v="videos/${dl[1]}.mp4"]`)){const a=document.querySelector(`a[data-v="videos/${dl[1]}.mp4"]`);a.scrollIntoView({block:'center'});openPl(a)}
+const dla=dl&&[...document.querySelectorAll('a[data-v],a[data-ig]')].find(a=>keyOf(a)===dl[1]);
+if(dla){dla.scrollIntoView({block:'center'});openPl(dla)}
 
 const steps=[
   {t:'רעיון ותסריט',d:'חקר המוצר וקהל היעד, כתיבת קונספט ותסריט, או סדרת תסריטים המייצגים את ערכי החברה.'},
