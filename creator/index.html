@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נועה חדד – שחקנית ויוצרת תוכן</title>
+<meta name="claude:search" content="מיני־אתר תדמית בעברית לשחקנית ויוצרת תוכן לעסקים, עם פרסומות ורטיקליות לרשתות, סרטוני UGC, שואוריל משחק ושואוריל פרסומות. העיצוב בגרדיאנט פסטל רך שזורם מוורוד לצהוב, תכלת וטורקיז, עם כרטיסי וידאו אנכיים עם תמונות קאבר. דומה לפורטפוליו או דף נחיתה של יוצרת תוכן.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3a2340;--soft:#5d4763;--hot:#b3185c;--teal:#12a19c;--glass:rgba(255,255,255,.5)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;
+background:linear-gradient(180deg,#ffd3e4 0%,#ffe0e3 12%,#ffecd2 24%,#fff3c4 34%,#eaf1ea 46%,#d8ecff 58%,#d4f3ee 72%,#e6ecff 86%,#ffd9e8 100%)}
+h1,h2,h3{font-family:"Suez One",Rubik,serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:36px 0}
+.lead{color:var(--soft);max-width:62ch;margin-top:12px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(255,211,228,.72);backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav b{font-family:"Suez One",serif;font-weight:400;font-size:22px;margin-inline-end:auto}
+nav .links{display:flex;gap:18px;align-items:center}
+nav .links>a:not(.handle){color:var(--ink);font-weight:600;transition:color .2s}
+nav .links>a:not(.handle):hover,nav .links>a:not(.handle):active,nav .links>a:not(.handle):focus-visible{color:var(--hot)}
+nav .links a{text-decoration:none;font-weight:500;white-space:nowrap;font-size:15px}
+nav .links a:hover{color:var(--hot)}
+@media(max-width:760px){nav .links>a:not(.handle){display:none}}
+.talk{position:relative}
+.talk button.btn{font:inherit;font-weight:700;cursor:pointer}
+.menu{position:absolute;top:calc(100% + 10px);left:0;background:#fff;border-radius:20px;box-shadow:0 20px 40px -18px #3a234066;padding:8px;min-width:280px;display:grid;gap:2px}
+.menu[hidden]{display:none}
+.menu a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;text-decoration:none;min-height:48px}
+.menu a:hover,.menu a:focus-visible{background:#ffe3ee}
+.menu span{color:var(--soft);font-size:15px}
+.copy{font:inherit;font-size:14px;font-weight:500;border:0;background:#fff4c4;color:var(--ink);border-radius:12px;min-height:44px;cursor:pointer;margin-top:4px}
+.contact .info{margin-top:18px;color:var(--soft)}
+.contact .info span{display:inline-block;margin:0 10px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;border:2px solid var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--hot);border-color:var(--hot)}
+.btn.ghost{background:var(--glass);color:var(--ink);border-color:transparent}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 18px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+main:focus{outline:none;box-shadow:none}
+
+/* hero */
+.hero{position:relative;padding:12px 0 60px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:-1}
+.hero::before{width:420px;height:420px;background:#bfe6ff;top:40px;left:4%}
+.hero::after{width:360px;height:360px;background:#c3f2e6;bottom:-40px;left:30%}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(50px,8vw,100px);line-height:.98}
+.handle{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.ig{width:22px;height:22px;fill:none;stroke:#1b5a9e;stroke-width:2;transition:stroke .2s}
+.ig .dot{fill:#1b5a9e;stroke:none;transition:fill .2s}
+.handle:hover .ig{stroke:var(--hot)}.handle:hover .ig .dot{fill:var(--hot)}
+nav .links{margin-right:auto}
+nav .handle b{font-family:"Rubik",sans-serif;font-weight:700;font-size:19px;letter-spacing:.3px;margin:0;color:#1b5a9e;transition:color .2s}
+nav .handle:hover b{color:var(--hot)}
+.namerow{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(14px,2vw,28px)}
+.head{height:clamp(160px,21vw,270px);margin-bottom:6px;aspect-ratio:1082/1372;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 16px 30px -18px #3a234080;flex:none}
+.hero .role{font-size:clamp(21px,2.6vw,30px);font-weight:700;margin-top:14px;line-height:1.3}
+.hero .bio{margin-top:18px;max-width:56ch;font-size:18px}
+.hero .bio strong{color:var(--hot)}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.duo{position:relative;height:min(560px,70vw);max-width:440px;width:100%;margin-inline:auto}
+.duo img{position:absolute;width:62%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 30px 60px -30px #3a234080}
+.duo img:first-child{top:0;right:0;transform:rotate(4deg)}
+.duo img:last-child{bottom:0;left:0;transform:rotate(-5deg)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.duo{height:420px;max-width:340px}}
+
+/* video cards */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px;max-width:1000px}
+@media(max-width:760px){.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.vid{display:block;text-decoration:none;color:#fff;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:var(--glass);box-shadow:0 20px 40px -26px #3a234099;transition:transform .2s}
+.vid:hover{transform:translateY(-6px)}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#3a2340e6 60%)}
+.vid .tag{position:absolute;top:12px;right:12px;z-index:1;background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.vid .cap{position:absolute;inset:auto 16px 16px;z-index:1}
+.vid h3{font-size:clamp(20px,2.2vw,26px)}
+.vid span{font-size:14px}
+.hero h1{position:relative}
+.hero h1 .emo{font-family:Rubik,sans-serif;font-size:clamp(15px,1.9vw,22px);line-height:1;letter-spacing:3px;white-space:nowrap;margin:0 .35em 0 0;vertical-align:middle}
+.hero h1.inl{white-space:nowrap}
+.hero h1.top .emo{position:absolute;left:0;bottom:100%;margin:0 0 4px}
+.role .emo{font-size:.66em;letter-spacing:1px;white-space:nowrap;vertical-align:2px}
+.hero h1 .emo{display:none}
+@media(min-width:821px){.hero h1 .emo{display:none}.role .emo{display:inline;font-size:.6em;letter-spacing:0}.hero .role{font-size:clamp(21px,2.4vw,28px)}}
+.mbr{display:none}
+@media(max-width:760px){.mbr{display:inline}}
+.socials{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.soc{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;align-content:center;background:#fff;box-shadow:0 8px 22px rgba(58,35,64,.16);transition:transform .2s,box-shadow .2s}
+.soc:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 28px rgba(58,35,64,.24)}
+.soc svg{width:44px;height:44px;display:block}
+.soc small{color:var(--ink);font-weight:700;font-size:13px;line-height:1;margin-bottom:3px}
+.soc .env{font-size:30px;line-height:1}
+@media(max-width:520px){.soc{width:68px;height:68px}.soc svg{width:36px;height:36px}.soc .env{font-size:24px}.socials{gap:12px}}
+.player{position:fixed;inset:0;z-index:100;background:rgba(30,15,35,.82);display:none;place-items:center;padding:20px}
+.player.open{display:grid}
+.player video{max-width:min(92vw,1100px);max-height:86vh;border-radius:18px;background:#000;box-shadow:0 30px 60px -20px #000a}
+.player .x{position:absolute;top:16px;left:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+
+/* offer */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--glass);backdrop-filter:blur(8px);border-radius:26px;padding:26px}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--hot);font-family:"Suez One",serif;font-size:22px;margin-bottom:12px}
+.step h3{font-size:24px;margin-bottom:8px}
+.step p{color:var(--soft)}
+
+/* reels */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.reel{position:relative;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;border-radius:28px;aspect-ratio:16/9;overflow:hidden;color:#fff;padding:28px;box-shadow:0 20px 40px -26px #3a234099;transition:transform .2s}
+.reel:hover{transform:translateY(-4px)}
+.reel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.reel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,15,35,.55) 0%,rgba(30,15,35,.05) 45%,rgba(30,15,35,.6) 100%)}
+.reel{isolation:isolate}
+.reel.up>img{transform:scale(1.28);transform-origin:50% 0}
+.reel.up p{margin-top:12px}
+.reel h3{font-size:clamp(28px,4vw,42px);text-shadow:0 2px 12px #0006}
+.reel p{color:#fff;opacity:.9;font-weight:500;margin-top:4px}
+.reel .go{display:flex;align-items:center;gap:14px;font-weight:700}
+.reel .play{width:64px;height:64px;border-radius:50%;background:#ff0033;display:grid;place-items:center}
+.reel .play svg{width:24px;fill:#fff;margin-inline-start:-4px}
+
+/* series */
+.series .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+@media(max-width:820px){.series .wrap{grid-template-columns:minmax(0,1fr)}}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.facts span{background:var(--glass);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.art{position:relative;max-width:440px;margin:0 auto;width:100%}
+.art img{display:block;width:100%;height:auto}
+.art .btn{position:absolute;left:26%;top:16%;transform:translate(-50%,-50%);white-space:nowrap;font-size:15px;padding:10px 18px}
+@media(max-width:520px){.art .btn{font-size:13px;padding:8px 12px;left:25%}}
+
+/* contact */
+.contact{text-align:center;padding-bottom:90px}
+.contact h2{font-size:clamp(36px,6vw,62px)}
+.contact .lead{margin-inline:auto}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+footer{padding:0 0 30px;text-align:center;color:var(--soft);font-size:14px}
+
+/* accessibility */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;top:-80px;right:16px;z-index:200;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700}
+.skip:focus{top:12px}
+.a11y{position:fixed;left:16px;bottom:16px;z-index:50}
+.a11y-btn{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#1b5a9e;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(58,35,64,.3)}
+.a11y-btn svg{width:30px;height:30px;fill:currentColor}
+.a11y-panel{position:absolute;left:0;bottom:62px;width:250px;max-height:70vh;overflow:auto;background:#fff;color:#1d1020;border-radius:18px;padding:14px;box-shadow:0 20px 40px -12px #3a234088;display:grid;gap:8px}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{font-size:22px;margin-bottom:4px}
+.a11y-panel button,.a11y-panel a{font:inherit;font-size:16px;text-align:start;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #6b5571;background:#fff;color:#1d1020;cursor:pointer}
+.a11y-panel button[aria-pressed=true]{background:#1d1020;color:#fff}
+.a11y-panel button:disabled{opacity:.55;cursor:default}
+html.a-links main a,html.a-links footer a{text-decoration:underline!important;text-underline-offset:3px}
+html.a-big .namerow{flex-wrap:wrap-reverse}
+.talk .btn{white-space:nowrap}
+html.a-font *{font-family:Arial,sans-serif!important}
+html.a-still,html.a-still *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a-hc{--ink:#000;--soft:#000;--hot:#8a0040;--glass:#fff}
+html.a-hc body,html.a-hc nav{background:#fff}
+html.a-hc .hero::before,html.a-hc .hero::after{display:none}
+html.a-hc .step,html.a-hc .facts span,html.a-hc .btn.ghost,html.a-hc .soc,html.a-hc .menu{border:2px solid #000}
+html.a-hc .vid .cap{background:#000;inset:auto 0 0;padding:10px 14px}
+html.a-hc .vid .tag{background:#fff;border:2px solid #000}
+html.a-hc .reel::after{background:rgba(0,0,0,.72)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+
+<nav aria-label="ניווט ראשי"><div class="wrap">
+  <div class="links">
+    <a href="#ads">תוכן לעסקים</a>
+    <a href="#acting">פרסומות</a>
+    <a href="#ugc">UGC</a>
+    <a href="#screen">משחק</a>
+    <a href="#offer">על התהליך</a>
+    <a href="#series">מיקרודרמה</a>
+    <a href="#reels">שואוריל</a>
+    <a class="handle" dir="ltr" href="https://www.instagram.com/noahadad/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg><b>@noahadad</b></a>
+    <div class="talk">
+      <button class="btn sm" id="talkBtn" aria-expanded="false" aria-controls="talkMenu">בואו נדבר</button>
+      <div class="menu" id="talkMenu" hidden>
+        <a href="https://wa.me/972542035606" target="_blank" rel="noopener"><b>וואטסאפ</b></a>
+        <a href="mailto:noahadadactress@gmail.com"><b>מייל</b></a>
+        <button type="button" class="copy" data-copy="noahadadactress@gmail.com">העתקת כתובת המייל</button>
+      </div>
+    </div>
+  </div>
+</div></nav>
+
+<main id="main" tabindex="-1">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="namerow">
+        <h1>נועה חדד<span class="emo" aria-hidden="true">🎬💡📝🎤✨️</span></h1>
+        <img class="head" src="../img/headshot.jpg" alt="נועה חדד, תמונת תדמית">
+      </div>
+      <p class="role">שחקנית ויוצרת תוכן לעסקים בארץ ובחו"ל <span class="emo" aria-hidden="true">🎬💡📝🎤✨️</span></p>
+      <p class="bio">שחקנית, תסריטאית ובמאית. פרזנטורית ויוצרת סרטונים שיווקיים שעוצרים את הגלילה ומספרים את הסיפור של המותג שלכם בצורה ייחודית, הן כסרטון תדמית ייצוגי והן כסרטון קומי ומשעשע, משלב הרעיון כל הדרך לסרטון.</p>
+      <p class="bio">יוצרת <strong>"מתנשאת"</strong>, סדרת המיקרודרמה הקומית הראשונה.<span class="noact"> כעת ניתן להזמין כתיבת סדרה של סרטונים המשלבת את המוצר שלכם בתוך סיפור עלילתי.</span></p>
+      <div class="row">
+        <a class="btn" href="#ads">לצפייה בפרסומות</a>
+        <a class="btn ghost" href="#contact">להזמנת סרטון</a>
+      </div>
+    </div>
+    <div class="duo">
+      <img src="../img/CuUetunNwY-.jpg" alt="נועה בפרסומת למגה ספורט">
+      <img src="../img/DNkal6yIpcG.jpg" alt="נועה בסרטון לקאבר">
+    </div>
+  </div>
+</header>
+
+<section id="ads">
+  <div class="wrap">
+    <h2>יוצרת פרסומות ותוכן לעסקים</h2>
+    <p class="lead">יצירת תוכן הכוללת: רעיון, תסריט, משחק, בימוי ועריכה.<br>מוזמנים ללחוץ על הסרטון לצפייה!</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="acting">
+  <div class="wrap">
+    <h2>שחקנית בפרסומות שאתם יצרתם</h2>
+    <p class="lead">מגוון פרסומות וסרטוני תדמית שהובלתי כשחקנית, פרזנטורית או כתבת שטח.</p>
+    <div class="grid three" id="actgrid"></div>
+  </div>
+</section>
+
+<section id="ugc">
+  <div class="wrap">
+    <h2>תוכן UGC</h2>
+    <p class="lead">סרטונים אותנטיים בגובה העיניים, עם נקודת מבט ייחודית ואישית על המוצרים שלכם, תוך שמירה על ערכי המותג, עבור תוכן ממומן ואורגני.</p>
+    <div class="grid four" id="ugcgrid"></div>
+  </div>
+</section>
+
+<section id="screen">
+  <div class="wrap">
+    <h2>שחקנית בסדרות וסרטים</h2>
+    <div class="grid three" id="screengrid"></div>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap">
+    <h2>תוכן לעסקים מרעיון לסרטון 💡</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="series" id="series">
+  <div class="wrap">
+    <div>
+      <h2>יוצרת ובמאית הסדרה "מתנשאת"</h2>
+      <p class="lead" style="font-size:19px">המיקרודרמה הקומית הראשונה: סדרה לאורך על בחורה ארוכה.<br>הכירו את אנאבל, בחורה גבוהה בעולם ממוצע, אשר קטן עליה בכמה מידות.<br>שש שנים הסדרה נרקמה לה, עד שהפכתי את הטקסטים לפרקים קצרצרים בפורמט ורטיקלי והוצאתי אותה לאור בהפקה עצמאית.</p>
+      <div class="facts"><span>יצירה וכתיבה</span><span>בימוי</span><span>הפקה</span><span>עריכה</span><span>תפקיד ראשי</span></div>
+    </div>
+    <div class="art">
+      <img src="../img/mitnaseet-art.png" alt="איור: נועה ליד סרט מדידה ופינגווין" loading="lazy">
+      <a class="btn" href="https://www.instagram.com/noahadad/reel/Dc8yp1qsMDH/" target="_blank" rel="noopener">לצפייה בפרק הראשון</a>
+    </div>
+  </div>
+</section>
+
+<section id="reels">
+  <div class="wrap">
+    <h2>שואוריל</h2>
+    <p class="lead">רוצים לראות יותר? שני שואורילים קצרים, אחד של משחק ואחד של פרסומות.</p>
+    <div class="two" id="two"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>בואו ניצור יחד</h2>
+    <p class="lead">ספרו לי על המוצר שלכם ונדייק ביחד את הסרטון&nbsp;הבא! <br class="mbr">ליצירת קשר:</p>
+    <div class="socials">
+      <a class="soc" href="mailto:noahadadactress@gmail.com" aria-label="מייל" title="מייל"><svg viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="30" rx="4" fill="#fff" stroke="#3a2340" stroke-width="2.4"/><path d="M4.5 12l19.5 14 19.5-14" fill="none" stroke="#3a2340" stroke-width="2.4" stroke-linejoin="round"/><text x="24" y="36.5" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="800" font-size="10.5" fill="#000">Email</text></svg></a>
+      <a class="soc" href="https://wa.me/972542035606" target="_blank" rel="noopener" aria-label="וואטסאפ" title="וואטסאפ">
+        <svg viewBox="0 0 48 48"><path fill="#25D366" d="M24 4C13 4 4 12.9 4 23.9c0 3.8 1.1 7.3 2.9 10.3L4 44l10.1-2.7c2.9 1.6 6.3 2.5 9.9 2.5 11 0 20-8.9 20-19.9S35 4 24 4z"/><path fill="#fff" d="M18.3 14.6c-.5-1.1-1-1.1-1.4-1.1h-1.2c-.4 0-1.1.2-1.7.8-.6.6-2.2 2.1-2.2 5.2s2.2 6 2.5 6.4c.3.4 4.3 6.9 10.7 9.4 5.3 2.1 6.4 1.7 7.5 1.6 1.2-.1 3.7-1.5 4.2-3 .5-1.5.5-2.7.4-3-.2-.3-.6-.4-1.2-.7-.6-.3-3.7-1.8-4.2-2-.6-.2-1-.3-1.4.3-.4.6-1.6 2-1.9 2.4-.4.4-.7.4-1.3.1-.6-.3-2.6-1-5-3.1-1.8-1.6-3.1-3.6-3.4-4.2-.4-.6 0-.9.3-1.2.3-.3.6-.7.9-1.1.3-.4.4-.6.6-1 .2-.4.1-.8 0-1.1-.2-.3-1.4-3.4-2-4.6z"/></svg></a>
+      <a class="soc" href="https://www.instagram.com/noahadad/" target="_blank" rel="noopener" aria-label="אינסטגרם" title="אינסטגרם">
+        <svg viewBox="0 0 48 48"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".08" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="4" y="4" width="40" height="40" rx="11" fill="url(#igg)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="5.6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.4" cy="16.6" r="1.8" fill="#fff"/></svg></a>
+      <a class="soc" href="https://www.youtube.com/watch?v=0ha77EtRCG8&amp;t=7s" target="_blank" rel="noopener" aria-label="ערוץ היוטיוב" title="ערוץ היוטיוב">
+        <svg viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="9" fill="#FF0000"/><path fill="#fff" d="M20 17.5v13l11.5-6.5z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>נועה חדד · שחקנית, תסריטאית ובמאית · <a href="../accessibility.html">הצהרת נגישות</a></footer>
+
+<div class="a11y" id="a11y">
+  <button type="button" class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M20 7.2c-2.500.7-5.200 1.100-8 1.100s-5.500-.4-8-1.100l-.5 1.900c1.900.5 3.900.9 6 1.100v3.200L7.300 21l1.900.6 2.500-6.600h.6l2.500 6.600 1.900-.6-2.200-7.600v-3.200c2.100-.2 4.100-.6 6-1.100z"/></svg></button>
+  <div class="a11y-panel" id="a11yPanel" role="region" aria-label="אפשרויות נגישות" hidden>
+    <h2>נגישות</h2>
+    <button type="button" data-size="1">הגדלת טקסט</button>
+    <button type="button" data-size="-1">הקטנת טקסט</button>
+    <button type="button" data-opt="a-hc" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" data-opt="a-links" aria-pressed="false">הדגשת קישורים</button>
+    <button type="button" data-opt="a-font" aria-pressed="false">גופן קריא</button>
+    <button type="button" data-opt="a-still" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" data-reset>איפוס הגדרות</button>
+    <a href="../accessibility.html">הצהרת נגישות</a>
+    <span class="sr" role="status" id="a11yMsg"></span>
+  </div>
+</div>
+
+<script>
+{
+// כדי להחליף סרטון: id = הקוד מהקישור באינסטגרם, ותמונה באותו שם בתיקייה img
+const ads=[
+  {id:'DNkal6yIpcG',kind:'יוצרת תוכן',title:'Cover',who:'קמפיין בשיתוף · 496K צפיות'},
+  {id:'C_-VR28sI-o',kind:'יוצרת תוכן',title:'אביה אחסנה',who:'"אנבוקסינג לדברים שכבר שייכים לי" · 23.9K צפיות'},
+  {id:'CxICsBksdSu',kind:'יוצרת תוכן',title:'מנו ספנות',who:'"אפשר לעשות את זה ככה, בדקתי" · 5.6K צפיות'},
+  {id:'CxdclZ0so7q',kind:'יוצרת תוכן',title:'Mano Cruise',who:'מתוך סדרה של 5 סרטונים<br>&rlm;· 14.6K צפיות'},
+  {id:'CztN7lgsBKL',kind:'תוכן קומי',title:'דייט מהסטורי',who:'רבע מיליון צפיות · 226K צפיות'},
+  {id:'CZ9nW-ftqtx',kind:'יוצרת תוכן',title:'SheDate',who:'קמפיין ולנטיינז בשיתוף'},
+  {id:'DEj74oooFTQ',kind:'יוצרת תוכן',title:'Avia Storage',who:'"נועה חדד יוצאת מהקופסא"<br>&rlm;· 161K צפיות'},
+  {v:'aig',title:'AIG',who:'ביטוח רכב'}
+];
+const screen=[
+  {id:'DAA03bXsAAG',z:1.7,kind:'סדרה כאן 11',title:'אנדרגראונד מאה שערים',who:'בתפקיד מאיה'},
+  {id:'DehJcj7ozfM',kind:'מיקרודרמה קומית',title:'מתנשאת, פרק 3',who:'תפקיד ראשי: אנאבל · 10K צפיות'},
+  {v:'landoffire',kind:'סרט פיצ\'ר',title:'Land of Fire',who:'סרט קולנוע, שפות: ספרדית, עברית. צולם בטביליסי, גאורגיה.'},
+  {id:'C5DaRmQMTrw',p:1,img:'C5DaRmQMTrw-v',kind:'סרט קצר',title:'"היצירה הקוונטית"',who:'זוכת Certificate of Achievement בפסטיבל Indie Short Fest'},
+  {v:'zvoid',kind:'סדרת רשת בינלאומית',title:'Zvoid',who:'International Web Series<br>1M Views on YouTube'},
+  {id:'CGxhaTQh8_1',p:1,kind:'פארודיה נטפליקס',title:'נועה בתל אביב-​אמילי בפריז',who:'25K צפיות ברשת'},
+  {v:'datecity',kind:'סרטון קומי',title:'דייט מחוץ לעיר',who:'מיליון צפיות בפייסבוק'}
+];
+const act=[
+  {id:'CuUetunNwY-',kind:'פרזנטורית פרסומת',title:'מגה ספורט',who:'קמפיין סייל קיץ'},
+  {id:'Ce0G9GJNBy9',kind:'פרזנטורית כתבת שטח',title:'מקדונלדס',who:'קמפיין גלידה פיצוץ'},
+  {id:'CPlkQhphnBu',img:'osem-logo',kind:'סרטון תדמית',title:'אסם־נסטלה',who:'"מנכ"לית אסם"'},
+  {v:'gobid',title:'Go Bid',who:'סרטון תדמית'},
+  {id:'C702Rx-obHn',kind:'שחקנית פרזנטורית',title:'מי אביבים',who:'סרטון ליום איכות הסביבה'},
+  {id:'C9RqoaVIej-',kind:'שחקנית פרזנטורית',title:'מי אביבים',who:'16.6K צפיות'},
+  {v:'maccabi',img:'v-maccabi2',title:'מכבי תל אביב כדורסל',who:'בשיתוף Propeller Drones'},
+  {v:'tivtaam',title:'טיב טעם',who:'כתבה לאתר וואלה'},
+  {v:'welearn',title:'We Learn',who:'המרכז האקדמי רופין'},
+  {v:'card',title:'Membership',who:'סרטון לבעלי עסקים'},
+  {v:'ashkelon',title:'נדל"ן אשקלון',who:'UPTOWN'},
+  {v:'tlvnadlan',title:'נדל"ן תל אביב',who:'הגרלת בית המורה'}];
+const ugc=[
+  {id:'CKTYbgWBHPX',p:1,title:'Il Makiage',who:'איפור'},
+  {id:'CN5EeujhTOE',title:'סטודיו נורמן',who:'אנבוקסינג · מוצרים בהתאמה אישית'},
+  {v:'promise',title:'Promise',who:'טיפוח'},
+  {id:'DNkal6yIpcG',img:'cover-ugc',title:'Cover',who:'ביטוח · 496K צפיות'}
+];
+const card=a=>a.v?`
+  <a class="vid" href="../videos/${a.v}.mp4" data-v="../videos/${a.v}.mp4" data-title="${a.title.replace(/"/g,'&quot;')}" aria-haspopup="dialog">
+    <img src="../img/${a.img||'v-'+a.v}.jpg" alt="" loading="lazy">
+    ${a.kind?`<span class="tag">${a.kind}</span>`:''}
+    <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
+  </a>`:`
+  <a class="vid" href="https://www.instagram.com/${a.p?'p':'reel'}/${a.id}/" target="_blank" rel="noopener">
+    <img src="../img/${a.img||a.id}.jpg" alt="" loading="lazy"${a.z?` style="transform:scale(${a.z})"`:''}>
+    ${a.kind?`<span class="tag">${a.kind}</span>`:''}
+    <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
+  </a>`;
+document.getElementById('grid').innerHTML=ads.map(a=>card({...a,kind:''})).join('');
+document.getElementById('actgrid').innerHTML=act.map(a=>card({...a,kind:''})).join('');
+document.getElementById('screengrid').innerHTML=screen.map(card).join('');
+document.getElementById('ugcgrid').innerHTML=ugc.map(card).join('');
+const h1=document.querySelector('.hero h1'),hd=document.querySelector('.hero .head');
+const fitEmo=()=>{h1.className='inl';if(innerWidth>820)return;const e=h1.querySelector('.emo').getBoundingClientRect(),i=hd.getBoundingClientRect();if(e.left<i.right+6)h1.className='top'};
+fitEmo();addEventListener('resize',fitEmo);document.fonts&&document.fonts.ready.then(fitEmo);
+const pl=document.createElement('div');pl.className='player';pl.setAttribute('role','dialog');pl.setAttribute('aria-modal','true');
+pl.innerHTML='<button class="x" aria-label="סגירה">×</button><video controls playsinline></video>';document.body.append(pl);
+const pv=pl.querySelector('video');
+let plFrom=null;
+const setInert=o=>document.querySelectorAll('body>:not(.player):not(script)').forEach(e=>{e.inert=o});
+const openPl=a=>{plFrom=a;pl.setAttribute('aria-label','סרטון: '+a.dataset.title);pv.setAttribute('aria-label',a.dataset.title);pv.src=a.dataset.v;pl.classList.add('open');setInert(true);pv.play().catch(()=>{});pl.querySelector('.x').focus()};
+const closePl=()=>{pv.pause();pv.removeAttribute('src');pv.load();pl.classList.remove('open');setInert(false);if(plFrom)plFrom.focus({preventScroll:true});plFrom=null};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();openPl(a)});
+pl.addEventListener('click',e=>{if(e.target===pl||e.target.closest('.x'))closePl()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pl.classList.contains('open'))closePl()});
+const dl=(location.hash+location.search).match(/[#?&]v=([\w-]+)/);
+if(dl&&document.querySelector(`a[data-v="../videos/${dl[1]}.mp4"]`)){const a=document.querySelector(`a[data-v="../videos/${dl[1]}.mp4"]`);a.scrollIntoView({block:'center'});openPl(a)}
+
+const steps=[
+  {t:'רעיון ותסריט',d:'חקר המוצר וקהל היעד, כתיבת קונספט ותסריט, או סדרת תסריטים המייצגים את ערכי החברה.'},
+  {t:'צילום ומשחק',d:'משחק מול המצלמה בייצוגיות או בהומור, בהתאם לאופי הסרטון. בעברית, באנגלית או בספרדית.'},
+  {t:'עריכת תוכן',d:'עריכת סרטון 9:16 מותאם לאינסטגרם, לטיקטוק ולפייסבוק, כולל כתוביות וקצב מותאם לפיד.'}
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`
+  <div class="step"><i>${i+1}</i><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+
+const reels=[
+  {t:'שואוריל משחק',d:'סצנות דרמה וקומדיה',u:'https://youtu.be/7lVnGntBxcM'},
+  {t:'שואוריל פרסומות',d:'קמפיינים ותוכן לעסקים',u:'https://youtu.be/JORN2nnjvlQ',c:'up'}
+];
+document.getElementById('two').innerHTML=reels.map(r=>`
+  <a class="reel ${r.c||''}" href="${r.u}" target="_blank" rel="noopener">
+    <img src="../img/yt-${r.u.split('/').pop()}.jpg" alt="" loading="lazy">
+    <div><h3>${r.t}</h3><p>${r.d}</p></div>
+    <span class="go"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>לצפייה</span>
+  </a>`).join('');
+// גרסת שחקנית (noahadad.com): true. גרסת יוצרת (noahadad.com/creator) נבנית מהקובץ הזה עם false, ע"י build.ps1.
+const ACTOR_MODE=false;
+if(ACTOR_MODE||/actor/i.test(location.hash+location.search)){
+  const adsSec=document.getElementById('ads');
+  ['acting','screen'].forEach(id=>adsSec.before(document.getElementById(id)));
+  document.querySelector('.hero a[href="#ads"]').href='#acting';
+  document.querySelectorAll('.noact').forEach(e=>e.remove());
+  document.querySelectorAll('.hero .bio')[1].style.marginTop='0';
+  ['#screen','#acting'].forEach(h=>{const nl=document.querySelector(`nav .links a[href="${h}"]`);nl.parentNode.prepend(nl)});
+}
+const tb=document.getElementById('talkBtn'),tm=document.getElementById('talkMenu');
+const setOpen=o=>{tm.hidden=!o;tb.setAttribute('aria-expanded',o)};
+tb.addEventListener('click',e=>{e.stopPropagation();setOpen(tm.hidden)});
+document.addEventListener('click',e=>{if(!tm.contains(e.target))setOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tm.hidden){setOpen(false);tb.focus()}});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.textContent;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='הכתובת הועתקה'}catch(err){b.textContent=b.dataset.copy}
+  setTimeout(()=>{b.textContent=t},2000);
+}));
+// נגישות
+document.querySelectorAll('a[target=_blank]').forEach(a=>{
+  const n=' (נפתח בחלון חדש)';
+  if(a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.getAttribute('aria-label')+n);
+  else a.insertAdjacentHTML('beforeend',`<span class="sr">${n}</span>`);
+});
+const ab=document.getElementById('a11yBtn'),ap=document.getElementById('a11yPanel'),am=document.getElementById('a11yMsg');
+const opts=['a-hc','a-links','a-font','a-still'],sizes=[1,1.15,1.3,1.5];
+let st={size:0,on:[]};
+try{const s=JSON.parse(localStorage.getItem('a11y'));if(s&&sizes[s.size]&&Array.isArray(s.on))st=s}catch(e){}
+const applyA=()=>{
+  opts.forEach(o=>{const on=st.on.includes(o);document.documentElement.classList.toggle(o,on);ap.querySelector(`[data-opt="${o}"]`).setAttribute('aria-pressed',on)});
+  document.querySelectorAll('nav,main,footer').forEach(e=>{e.style.zoom=sizes[st.size]});
+  document.documentElement.classList.toggle('a-big',st.size>0);
+  try{localStorage.setItem('a11y',JSON.stringify(st))}catch(e){}
+  fitEmo();
+};
+const showA=o=>{ap.hidden=!o;ab.setAttribute('aria-expanded',o)};
+ab.addEventListener('click',()=>showA(ap.hidden));
+ap.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.size){st.size=Math.min(sizes.length-1,Math.max(0,st.size+ +b.dataset.size));am.textContent='גודל טקסט '+Math.round(sizes[st.size]*100)+'%'}
+  else if(b.dataset.opt){const o=b.dataset.opt;st.on=st.on.includes(o)?st.on.filter(x=>x!==o):[...st.on,o]}
+  else{st={size:0,on:[]};am.textContent='ההגדרות אופסו'}
+  applyA();
+});
+document.addEventListener('click',e=>{if(!document.getElementById('a11y').contains(e.target))showA(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ap.hidden){showA(false);ab.focus()}});
+applyA();}
+</script>
+</body>
+</html>

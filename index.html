@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>נועה חדד – שחקנית ויוצרת תוכן</title>
+<title>נועה חדד – שחקנית ופרזנטורית</title>
 <meta name="claude:search" content="מיני־אתר תדמית בעברית לשחקנית ויוצרת תוכן לעסקים, עם פרסומות ורטיקליות לרשתות, סרטוני UGC, שואוריל משחק ושואוריל פרסומות. העיצוב בגרדיאנט פסטל רך שזורם מוורוד לצהוב, תכלת וטורקיז, עם כרטיסי וידאו אנכיים עם תמונות קאבר. דומה לפורטפוליו או דף נחיתה של יוצרת תוכן.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,8 +410,8 @@ document.getElementById('two').innerHTML=reels.map(r=>`
     <div><h3>${r.t}</h3><p>${r.d}</p></div>
     <span class="go"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>לצפייה</span>
   </a>`).join('');
-// גרסת שחקנית: true בעותק של השחקנית, false באתר הרגיל.
-const ACTOR_MODE=false;
+// גרסת שחקנית (noahadad.com): true. גרסת יוצרת (noahadad.com/creator) נבנית מהקובץ הזה עם false, ע"י build.ps1.
+const ACTOR_MODE=true;
 if(ACTOR_MODE||/actor/i.test(location.hash+location.search)){
   const adsSec=document.getElementById('ads');
   ['acting','screen'].forEach(id=>adsSec.before(document.getElementById(id)));
