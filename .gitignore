@@ -3,6 +3,8 @@
 !/.gitignore
 !/.nojekyll
 !/index.html
+!/CNAME
+!/accessibility.html
 !/img/
 !/videos/
 /img/*

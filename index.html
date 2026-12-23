@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#3a2340;--soft:#6b5571;--hot:#ef5f97;--teal:#12a19c;--glass:rgba(255,255,255,.5)}
+:root{color-scheme:light;--ink:#3a2340;--soft:#5d4763;--hot:#b3185c;--teal:#12a19c;--glass:rgba(255,255,255,.5)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;color:var(--ink);font:17px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;
@@ -26,7 +26,7 @@ nav{position:sticky;top:0;z-index:5;background:rgba(255,211,228,.72);backdrop-fi
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 nav b{font-family:"Suez One",serif;font-weight:400;font-size:22px;margin-inline-end:auto}
 nav .links{display:flex;gap:18px;align-items:center}
-nav .links>a:not(.handle){color:#fff;font-weight:600;transition:color .2s;text-shadow:0 1px 3px rgba(58,35,64,.35)}
+nav .links>a:not(.handle){color:var(--ink);font-weight:600;transition:color .2s}
 nav .links>a:not(.handle):hover,nav .links>a:not(.handle):active,nav .links>a:not(.handle):focus-visible{color:var(--hot)}
 nav .links a{text-decoration:none;font-weight:500;white-space:nowrap;font-size:15px}
 nav .links a:hover{color:var(--hot)}
@@ -47,7 +47,8 @@ nav .links a:hover{color:var(--hot)}
 .btn.ghost{background:var(--glass);color:var(--ink);border-color:transparent}
 .btn.ghost:hover{background:#fff;color:var(--ink)}
 .btn.sm{min-height:40px;padding:0 18px}
-a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+main:focus{outline:none;box-shadow:none}
 
 /* hero */
 .hero{position:relative;padding:12px 0 60px}
@@ -57,11 +58,11 @@ a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .hero h1{font-size:clamp(50px,8vw,100px);line-height:.98}
 .handle{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
-.ig{width:22px;height:22px;fill:none;stroke:#2f7fd0;stroke-width:2;transition:stroke .2s}
-.ig .dot{fill:#2f7fd0;stroke:none;transition:fill .2s}
+.ig{width:22px;height:22px;fill:none;stroke:#1b5a9e;stroke-width:2;transition:stroke .2s}
+.ig .dot{fill:#1b5a9e;stroke:none;transition:fill .2s}
 .handle:hover .ig{stroke:var(--hot)}.handle:hover .ig .dot{fill:var(--hot)}
 nav .links{margin-right:auto}
-nav .handle b{font-family:"Rubik",sans-serif;font-weight:700;font-size:19px;letter-spacing:.3px;margin:0;color:#2f7fd0;transition:color .2s}
+nav .handle b{font-family:"Rubik",sans-serif;font-weight:700;font-size:19px;letter-spacing:.3px;margin:0;color:#1b5a9e;transition:color .2s}
 nav .handle:hover b{color:var(--hot)}
 .namerow{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(14px,2vw,28px)}
 .head{height:clamp(160px,21vw,270px);margin-bottom:6px;aspect-ratio:1082/1372;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 16px 30px -18px #3a234080;flex:none}
@@ -81,11 +82,11 @@ nav .handle:hover b{color:var(--hot)}
 .vid{display:block;text-decoration:none;color:#fff;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:var(--glass);box-shadow:0 20px 40px -26px #3a234099;transition:transform .2s}
 .vid:hover{transform:translateY(-6px)}
 .vid img{width:100%;height:100%;object-fit:cover;display:block}
-.vid::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#3a2340d9)}
+.vid::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#3a2340e6 60%)}
 .vid .tag{position:absolute;top:12px;right:12px;z-index:1;background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
 .vid .cap{position:absolute;inset:auto 16px 16px;z-index:1}
 .vid h3{font-size:clamp(20px,2.2vw,26px)}
-.vid span{font-size:14px;opacity:.92}
+.vid span{font-size:14px}
 .hero h1{position:relative}
 .hero h1 .emo{font-family:Rubik,sans-serif;font-size:clamp(15px,1.9vw,22px);line-height:1;letter-spacing:3px;white-space:nowrap;margin:0 .35em 0 0;vertical-align:middle}
 .hero h1.inl{white-space:nowrap}
@@ -148,12 +149,38 @@ nav .handle:hover b{color:var(--hot)}
 .contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 footer{padding:0 0 30px;text-align:center;color:var(--soft);font-size:14px}
 
+/* accessibility */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;top:-80px;right:16px;z-index:200;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700}
+.skip:focus{top:12px}
+.a11y{position:fixed;left:16px;bottom:16px;z-index:50}
+.a11y-btn{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#1b5a9e;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(58,35,64,.3)}
+.a11y-btn svg{width:30px;height:30px;fill:currentColor}
+.a11y-panel{position:absolute;left:0;bottom:62px;width:250px;max-height:70vh;overflow:auto;background:#fff;color:#1d1020;border-radius:18px;padding:14px;box-shadow:0 20px 40px -12px #3a234088;display:grid;gap:8px}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{font-size:22px;margin-bottom:4px}
+.a11y-panel button,.a11y-panel a{font:inherit;font-size:16px;text-align:start;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #6b5571;background:#fff;color:#1d1020;cursor:pointer}
+.a11y-panel button[aria-pressed=true]{background:#1d1020;color:#fff}
+.a11y-panel button:disabled{opacity:.55;cursor:default}
+html.a-links main a,html.a-links footer a{text-decoration:underline!important;text-underline-offset:3px}
+html.a-big .namerow{flex-wrap:wrap-reverse}
+.talk .btn{white-space:nowrap}
+html.a-font *{font-family:Arial,sans-serif!important}
+html.a-still,html.a-still *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a-hc{--ink:#000;--soft:#000;--hot:#8a0040;--glass:#fff}
+html.a-hc body,html.a-hc nav{background:#fff}
+html.a-hc .hero::before,html.a-hc .hero::after{display:none}
+html.a-hc .step,html.a-hc .facts span,html.a-hc .btn.ghost,html.a-hc .soc,html.a-hc .menu{border:2px solid #000}
+html.a-hc .vid .cap{background:#000;inset:auto 0 0;padding:10px 14px}
+html.a-hc .vid .tag{background:#fff;border:2px solid #000}
+html.a-hc .reel::after{background:rgba(0,0,0,.72)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
 
-<nav><div class="wrap">
+<nav aria-label="ניווט ראשי"><div class="wrap">
   <div class="links">
     <a href="#ads">תוכן לעסקים</a>
     <a href="#acting">פרסומות</a>
@@ -174,6 +201,7 @@ footer{padding:0 0 30px;text-align:center;color:var(--soft);font-size:14px}
   </div>
 </div></nav>
 
+<main id="main" tabindex="-1">
 <header class="hero">
   <div class="wrap">
     <div>
@@ -272,7 +300,25 @@ footer{padding:0 0 30px;text-align:center;color:var(--soft);font-size:14px}
   </div>
 </section>
 
-<footer>נועה חדד · שחקנית, תסריטאית ובמאית</footer>
+</main>
+
+<footer>נועה חדד · שחקנית, תסריטאית ובמאית · <a href="accessibility.html">הצהרת נגישות</a></footer>
+
+<div class="a11y" id="a11y">
+  <button type="button" class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M20 7.2c-2.500.7-5.200 1.100-8 1.100s-5.500-.4-8-1.100l-.5 1.900c1.900.5 3.900.9 6 1.100v3.200L7.300 21l1.900.6 2.500-6.600h.6l2.500 6.600 1.900-.6-2.200-7.600v-3.200c2.100-.2 4.100-.6 6-1.100z"/></svg></button>
+  <div class="a11y-panel" id="a11yPanel" role="region" aria-label="אפשרויות נגישות" hidden>
+    <h2>נגישות</h2>
+    <button type="button" data-size="1">הגדלת טקסט</button>
+    <button type="button" data-size="-1">הקטנת טקסט</button>
+    <button type="button" data-opt="a-hc" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" data-opt="a-links" aria-pressed="false">הדגשת קישורים</button>
+    <button type="button" data-opt="a-font" aria-pressed="false">גופן קריא</button>
+    <button type="button" data-opt="a-still" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" data-reset>איפוס הגדרות</button>
+    <a href="accessibility.html">הצהרת נגישות</a>
+    <span class="sr" role="status" id="a11yMsg"></span>
+  </div>
+</div>
 
 <script>
 {
@@ -316,13 +362,13 @@ const ugc=[
   {id:'DNkal6yIpcG',img:'cover-ugc',title:'Cover',who:'ביטוח · 496K צפיות'}
 ];
 const card=a=>a.v?`
-  <a class="vid" href="videos/${a.v}.mp4" data-v="videos/${a.v}.mp4">
-    <img src="img/${a.img||'v-'+a.v}.jpg" alt="${a.title}" loading="lazy">
+  <a class="vid" href="videos/${a.v}.mp4" data-v="videos/${a.v}.mp4" data-title="${a.title.replace(/"/g,'&quot;')}" aria-haspopup="dialog">
+    <img src="img/${a.img||'v-'+a.v}.jpg" alt="" loading="lazy">
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
   </a>`:`
   <a class="vid" href="https://www.instagram.com/${a.p?'p':'reel'}/${a.id}/" target="_blank" rel="noopener">
-    <img src="img/${a.img||a.id}.jpg" alt="${a.title}" loading="lazy"${a.z?` style="transform:scale(${a.z})"`:''}>
+    <img src="img/${a.img||a.id}.jpg" alt="" loading="lazy"${a.z?` style="transform:scale(${a.z})"`:''}>
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
   </a>`;
@@ -336,12 +382,15 @@ fitEmo();addEventListener('resize',fitEmo);document.fonts&&document.fonts.ready.
 const pl=document.createElement('div');pl.className='player';pl.setAttribute('role','dialog');pl.setAttribute('aria-modal','true');
 pl.innerHTML='<button class="x" aria-label="סגירה">×</button><video controls playsinline></video>';document.body.append(pl);
 const pv=pl.querySelector('video');
-const closePl=()=>{pv.pause();pv.removeAttribute('src');pv.load();pl.classList.remove('open')};
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();pv.src=a.dataset.v;pl.classList.add('open');pv.play().catch(()=>{});pl.querySelector('.x').focus()});
+let plFrom=null;
+const setInert=o=>document.querySelectorAll('body>:not(.player):not(script)').forEach(e=>{e.inert=o});
+const openPl=a=>{plFrom=a;pl.setAttribute('aria-label','סרטון: '+a.dataset.title);pv.setAttribute('aria-label',a.dataset.title);pv.src=a.dataset.v;pl.classList.add('open');setInert(true);pv.play().catch(()=>{});pl.querySelector('.x').focus()};
+const closePl=()=>{pv.pause();pv.removeAttribute('src');pv.load();pl.classList.remove('open');setInert(false);if(plFrom)plFrom.focus({preventScroll:true});plFrom=null};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();openPl(a)});
 pl.addEventListener('click',e=>{if(e.target===pl||e.target.closest('.x'))closePl()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pl.classList.contains('open'))closePl()});
 const dl=(location.hash+location.search).match(/[#?&]v=([\w-]+)/);
-if(dl&&document.querySelector(`a[data-v="videos/${dl[1]}.mp4"]`)){const a=document.querySelector(`a[data-v="videos/${dl[1]}.mp4"]`);a.scrollIntoView({block:'center'});pv.src=a.dataset.v;pl.classList.add('open');pv.play().catch(()=>{})}
+if(dl&&document.querySelector(`a[data-v="videos/${dl[1]}.mp4"]`)){const a=document.querySelector(`a[data-v="videos/${dl[1]}.mp4"]`);a.scrollIntoView({block:'center'});openPl(a)}
 
 const steps=[
   {t:'רעיון ותסריט',d:'חקר המוצר וקהל היעד, כתיבת קונספט ותסריט, או סדרת תסריטים המייצגים את ערכי החברה.'},
@@ -375,13 +424,41 @@ const tb=document.getElementById('talkBtn'),tm=document.getElementById('talkMenu
 const setOpen=o=>{tm.hidden=!o;tb.setAttribute('aria-expanded',o)};
 tb.addEventListener('click',e=>{e.stopPropagation();setOpen(tm.hidden)});
 document.addEventListener('click',e=>{if(!tm.contains(e.target))setOpen(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tm.hidden){setOpen(false);tb.focus()}});
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
   const t=b.textContent;
   try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='הכתובת הועתקה'}catch(err){b.textContent=b.dataset.copy}
   setTimeout(()=>{b.textContent=t},2000);
 }));
-}
+// נגישות
+document.querySelectorAll('a[target=_blank]').forEach(a=>{
+  const n=' (נפתח בחלון חדש)';
+  if(a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.getAttribute('aria-label')+n);
+  else a.insertAdjacentHTML('beforeend',`<span class="sr">${n}</span>`);
+});
+const ab=document.getElementById('a11yBtn'),ap=document.getElementById('a11yPanel'),am=document.getElementById('a11yMsg');
+const opts=['a-hc','a-links','a-font','a-still'],sizes=[1,1.15,1.3,1.5];
+let st={size:0,on:[]};
+try{const s=JSON.parse(localStorage.getItem('a11y'));if(s&&sizes[s.size]&&Array.isArray(s.on))st=s}catch(e){}
+const applyA=()=>{
+  opts.forEach(o=>{const on=st.on.includes(o);document.documentElement.classList.toggle(o,on);ap.querySelector(`[data-opt="${o}"]`).setAttribute('aria-pressed',on)});
+  document.querySelectorAll('nav,main,footer').forEach(e=>{e.style.zoom=sizes[st.size]});
+  document.documentElement.classList.toggle('a-big',st.size>0);
+  try{localStorage.setItem('a11y',JSON.stringify(st))}catch(e){}
+  fitEmo();
+};
+const showA=o=>{ap.hidden=!o;ab.setAttribute('aria-expanded',o)};
+ab.addEventListener('click',()=>showA(ap.hidden));
+ap.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.size){st.size=Math.min(sizes.length-1,Math.max(0,st.size+ +b.dataset.size));am.textContent='גודל טקסט '+Math.round(sizes[st.size]*100)+'%'}
+  else if(b.dataset.opt){const o=b.dataset.opt;st.on=st.on.includes(o)?st.on.filter(x=>x!==o):[...st.on,o]}
+  else{st={size:0,on:[]};am.textContent='ההגדרות אופסו'}
+  applyA();
+});
+document.addEventListener('click',e=>{if(!document.getElementById('a11y').contains(e.target))showA(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ap.hidden){showA(false);ab.focus()}});
+applyA();}
 </script>
 </body>
 </html>
