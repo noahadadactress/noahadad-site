@@ -6,6 +6,8 @@
 !/CNAME
 !/accessibility.html
 !/creator/
+!/en/
+!/en.template.html
 !/img/
 !/videos/
 /img/*
@@ -59,3 +61,12 @@
 !/videos/tlvnadlan.mp4
 !/videos/welearn.mp4
 !/videos/zvoid.mp4
+!/img/og-en.jpg
+!/img/w-underground.jpg
+!/img/w-undergroundint.jpg
+!/img/w-zvoid.jpg
+!/img/w-landoffire.jpg
+!/img/w-quantum.jpg
+!/img/w-mitnaseet.jpg
+!/img/w-emily.jpg
+!/img/w-datecity.jpg

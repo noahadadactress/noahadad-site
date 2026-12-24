@@ -42,7 +42,7 @@ nav .links>a:not(.handle){color:var(--ink);font-weight:600;transition:color .2s}
 nav .links>a:not(.handle):hover,nav .links>a:not(.handle):active,nav .links>a:not(.handle):focus-visible{color:var(--hot)}
 nav .links a{text-decoration:none;font-weight:500;white-space:nowrap;font-size:15px}
 nav .links a:hover{color:var(--hot)}
-@media(max-width:760px){nav .links>a:not(.handle){display:none}}
+@media(max-width:760px){nav .links>a:not(.handle):not(.lang){display:none}}
 .talk{position:relative}
 .talk button.btn{font:inherit;font-weight:700;cursor:pointer}
 .menu{position:absolute;top:calc(100% + 10px);left:0;background:#fff;border-radius:20px;box-shadow:0 20px 40px -18px #3a234066;padding:8px;min-width:280px;display:grid;gap:2px}
@@ -121,6 +121,7 @@ nav .handle:hover b{color:var(--hot)}
 /* clapperboard cursor while the mouse button is pressed */
 html.clap,html.clap *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23ffb3d1' stroke-width='1.2' stroke-linejoin='round'%3E%3Crect x='3' y='15' width='26' height='14' rx='2' fill='%23111'/%3E%3Cg transform='rotate(-16 3 14)'%3E%3Crect x='3' y='9' width='26' height='5' fill='%23fff'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23111' transform='rotate(-16 3 14)'%3E%3Cpath d='M7 9h4l-3 5H4zM15 9h4l-3 5h-4zM23 9h4l-3 5h-4z'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M4 16h24v3H4z'/%3E%3Cpath fill='%23111' d='M8 16h4l-2 3H6zM16 16h4l-2 3h-4zM24 16h4l-2 3h-4z'/%3E%3C/svg%3E") 4 10,pointer!important}
 .player .box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:94vh;max-width:100%}
+.player.ig{width:auto;height:auto}
 .player.ig .box{width:min(88vw,420px)}
 .player .bar{width:100%}
 .player iframe{display:none;width:100%;height:min(80vh,760px);border:0;border-radius:18px;background:#fff;box-shadow:0 30px 60px -20px #000a}
@@ -211,6 +212,7 @@ html.a-hc .reel::after{background:rgba(0,0,0,.72)}
     <a href="#offer">על התהליך</a>
     <a href="#series">מיקרודרמה</a>
     <a href="#reels">שואוריל</a>
+    <a class="lang" dir="ltr" lang="en" hreflang="en" href="en/">English</a>
     <a class="handle" dir="ltr" href="https://www.instagram.com/noahadad/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg><b>@noahadad</b></a>
     <div class="talk">
       <button class="btn sm" id="talkBtn" aria-expanded="false" aria-controls="talkMenu">בואו נדבר</button>
