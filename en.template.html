@@ -260,9 +260,16 @@ setInterval(()=>{if(off||ab.open||document.hidden||rm.matches||document.document
 hold.addEventListener('click',()=>{off=!off;hold.classList.toggle('off',off);hold.setAttribute('aria-label',off?'Play photo slideshow':'Pause photo slideshow')})}
 
 // clapperboard cursor
-{let ct;const de=document.documentElement;
-addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;clearTimeout(ct);de.classList.add('clap')});
-addEventListener('pointerup',()=>{ct=setTimeout(()=>de.classList.remove('clap'),220)})}
+{let ct,t0=0;const de=document.documentElement,cl=new Image(),pop='showPopover' in cl;
+de.classList.add('clap');cl.src=(getComputedStyle(de).cursor.match(/url\("(.*?)"\)/)||[])[1]||'';de.classList.remove('clap');
+cl.className='clp';cl.alt='';if(pop){cl.popover='manual';document.body.append(cl)}
+const on=pop&&cl.src?'clp-on':'clap',put=e=>{cl.style.left=e.clientX-4+'px';cl.style.top=e.clientY-10+'px'};
+const top=()=>{if(on==='clap')return;if(cl.matches(':popover-open'))cl.hidePopover();cl.showPopover()};
+const end=()=>{clearTimeout(ct);ct=setTimeout(()=>{de.classList.remove(on);if(on!=='clap'&&cl.matches(':popover-open'))cl.hidePopover()},Math.max(250,500-(Date.now()-t0)))};
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;clearTimeout(ct);t0=Date.now();put(e);de.classList.add(on);top()},true);
+addEventListener('pointermove',e=>{if(de.classList.contains(on))put(e)});
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+addEventListener('click',()=>{if(de.classList.contains(on))top()})}
 
 // player popup with a share link (#v=KEY)
 const pl=document.createElement('div');pl.className='player';pl.setAttribute('role','dialog');pl.setAttribute('aria-modal','true');

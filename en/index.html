@@ -119,6 +119,9 @@ nav .handle:hover b{color:var(--hot)}
 .player{position:fixed;inset:0;z-index:100;background:rgba(30,15,35,.82);display:none;place-items:center;padding:20px}
 .player.open{display:grid}
 .player video{max-width:min(92vw,1100px);max-height:86vh;border-radius:18px;background:#000;box-shadow:0 30px 60px -20px #000a}
+/* clapperboard drawn at the pointer on every mouse press (html.clap is the fallback and holds the picture) */
+.clp{position:fixed;inset:auto;margin:0;border:0;padding:0;background:none;width:32px;height:32px;overflow:visible;pointer-events:none}
+html.clp-on,html.clp-on *{cursor:none!important}
 /* clapperboard cursor while the mouse button is pressed */
 html.clap,html.clap *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23ffb3d1' stroke-width='1.2' stroke-linejoin='round'%3E%3Crect x='3' y='15' width='26' height='14' rx='2' fill='%23111'/%3E%3Cg transform='rotate(-16 3 14)'%3E%3Crect x='3' y='9' width='26' height='5' fill='%23fff'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23111' transform='rotate(-16 3 14)'%3E%3Cpath d='M7 9h4l-3 5H4zM15 9h4l-3 5h-4zM23 9h4l-3 5h-4z'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M4 16h24v3H4z'/%3E%3Cpath fill='%23111' d='M8 16h4l-2 3H6zM16 16h4l-2 3h-4zM24 16h4l-2 3h-4z'/%3E%3C/svg%3E") 4 10,pointer!important}
 .player .box{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:94vh;max-width:100%}
@@ -445,9 +448,16 @@ setInterval(()=>{if(off||ab.open||document.hidden||rm.matches||document.document
 hold.addEventListener('click',()=>{off=!off;hold.classList.toggle('off',off);hold.setAttribute('aria-label',off?'Play photo slideshow':'Pause photo slideshow')})}
 
 // clapperboard cursor
-{let ct;const de=document.documentElement;
-addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;clearTimeout(ct);de.classList.add('clap')});
-addEventListener('pointerup',()=>{ct=setTimeout(()=>de.classList.remove('clap'),220)})}
+{let ct,t0=0;const de=document.documentElement,cl=new Image(),pop='showPopover' in cl;
+de.classList.add('clap');cl.src=(getComputedStyle(de).cursor.match(/url\("(.*?)"\)/)||[])[1]||'';de.classList.remove('clap');
+cl.className='clp';cl.alt='';if(pop){cl.popover='manual';document.body.append(cl)}
+const on=pop&&cl.src?'clp-on':'clap',put=e=>{cl.style.left=e.clientX-4+'px';cl.style.top=e.clientY-10+'px'};
+const top=()=>{if(on==='clap')return;if(cl.matches(':popover-open'))cl.hidePopover();cl.showPopover()};
+const end=()=>{clearTimeout(ct);ct=setTimeout(()=>{de.classList.remove(on);if(on!=='clap'&&cl.matches(':popover-open'))cl.hidePopover()},Math.max(250,500-(Date.now()-t0)))};
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;clearTimeout(ct);t0=Date.now();put(e);de.classList.add(on);top()},true);
+addEventListener('pointermove',e=>{if(de.classList.contains(on))put(e)});
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+addEventListener('click',()=>{if(de.classList.contains(on))top()})}
 
 // player popup with a share link (#v=KEY)
 const pl=document.createElement('div');pl.className='player';pl.setAttribute('role','dialog');pl.setAttribute('aria-modal','true');
