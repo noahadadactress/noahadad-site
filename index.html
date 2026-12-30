@@ -361,6 +361,7 @@ const screen=[
   {id:'DAA03bXsAAG',z:1.7,kind:'סדרה כאן 11',title:'אנדרגראונד מאה שערים',who:'בתפקיד מאיה'},
   {id:'DehJcj7ozfM',kind:'מיקרודרמה קומית',title:'מתנשאת, פרק 3',who:'תפקיד ראשי: אנאבל · 10K צפיות'},
   {v:'landoffire',kind:'סרט פיצ\'ר',title:'Land of Fire',who:'סרט קולנוע, שפות: ספרדית, עברית. צולם בטביליסי, גאורגיה.'},
+  {id:'B5neE1zhXWH',p:1,ph:1,kind:'סרט פיצ\'ר',title:'אל אסדיטו (מנגל לטיני)',who:'בתפקיד נועה · מהקרנת הבכורה בסינמטק תל אביב'},
   {id:'C5DaRmQMTrw',p:1,img:'C5DaRmQMTrw-v',kind:'סרט קצר',title:'"היצירה הקוונטית"',who:'זוכת Certificate of Achievement בפסטיבל Indie Short Fest'},
   {v:'zvoid',kind:'סדרת רשת בינלאומית',title:'Zvoid',who:'International Web Series<br>1M Views on YouTube'},
   {id:'CGxhaTQh8_1',p:1,kind:'פארודיה נטפליקס',title:'נועה בתל אביב-​אמילי בפריז',who:'25K צפיות ברשת'},
@@ -391,7 +392,7 @@ const card=a=>a.v?`
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
   </a>`:`
-  <a class="vid" href="https://www.instagram.com/${a.p?'p':'reel'}/${a.id}/" data-ig="${a.p?'p':'reel'}/${a.id}" data-title="${a.title.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" aria-haspopup="dialog">
+  <a class="vid" href="https://www.instagram.com/${a.p?'p':'reel'}/${a.id}/" data-ig="${a.p?'p':'reel'}/${a.id}"${a.ph?' data-photo':''} data-title="${a.title.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" aria-haspopup="dialog">
     <img src="img/${a.img||a.id}.jpg" alt="" loading="lazy"${a.z?` style="transform:scale(${a.z})"`:''}>
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
@@ -413,10 +414,10 @@ let plFrom=null,plKey='',plHash='';
 // key for the share link: the local video name, or the Instagram post id
 const keyOf=a=>a.dataset.ig?a.dataset.ig.split('/')[1]:a.dataset.v.split('/').pop().replace('.mp4','');
 const setInert=o=>document.querySelectorAll('body>:not(.player):not(script)').forEach(e=>{e.inert=o});
-const openPl=a=>{plFrom=a;plKey=keyOf(a);pl.setAttribute('aria-label','סרטון: '+a.dataset.title);
+const openPl=a=>{plFrom=a;plKey=keyOf(a);const ph='photo' in a.dataset;pl.setAttribute('aria-label',(ph?'תמונות: ':'סרטון: ')+a.dataset.title);
   if(a.dataset.ig){pl.classList.add('ig');pf.src=`https://www.instagram.com/${a.dataset.ig}/embed/`;pe.href=a.href}
   else{pl.classList.remove('ig');pv.setAttribute('aria-label',a.dataset.title);pv.src=a.dataset.v;pv.play().catch(()=>{})}
-  pl.classList.add('open');setInert(true);pc.textContent='העתקת קישור לסרטון';
+  pl.classList.add('open');setInert(true);pc.textContent=ph?'העתקת קישור':'העתקת קישור לסרטון';
   plHash=location.hash;history.replaceState(null,'',location.pathname+location.search+'#v='+plKey);
   pl.querySelector('.x').focus()};
 const closePl=()=>{pv.pause();pv.removeAttribute('src');pv.load();pf.removeAttribute('src');pl.classList.remove('open','ig');setInert(false);
