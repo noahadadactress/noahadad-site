@@ -430,7 +430,7 @@ $('showSlot').innerHTML=reel('Acting Showreel','Drama and comedy scenes','7lVnGn
 $('adSlot').innerHTML=reel('Commercial Showreel','Campaigns and brand films','JORN2nnjvlQ','up','h2');
 
 // headshots: left and right lists run in step (same length), each pair puts a toothy smile beside a photo without one
-{const sets=[['laugh','lace','shoulder','sweater','smile'],['shirt','overalls','pink','denim','pink']],bk=$('book'),hold=bk.querySelector('.hold'),EVERY=4000;
+{const sets=[['laugh','lace','shoulder','denim','smile'],['shirt','overalls','pink','sweater','pink']],bk=$('book'),hold=bk.querySelector('.hold'),EVERY=4000;
 const fr=[...bk.querySelectorAll('.shot')].map((el,f)=>({el,i:0,im:sets[f].map((n,i)=>{const m=new Image();m.alt=i?'':'Noa Hadad, headshot';m.src=`../img/book-${n}.jpg`;el.append(m);return m})}));
 fr.forEach(o=>o.im[0].classList.add('on'));
 let off=false;const ab=document.createElement('dialog');ab.className='abook';ab.setAttribute('aria-labelledby','abookT');
