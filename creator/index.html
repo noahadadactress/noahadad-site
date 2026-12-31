@@ -366,12 +366,15 @@ const ads=[
 ];
 const screen=[
   {id:'DAA03bXsAAG',z:1.7,kind:'סדרה כאן 11',title:'אנדרגראונד מאה שערים',who:'בתפקיד מאיה'},
-  {id:'DehJcj7ozfM',kind:'מיקרודרמה קומית',title:'מתנשאת, פרק 3',who:'תפקיד ראשי: אנאבל · 10K צפיות'},
+  {id:'DehJcj7ozfM',kind:'מיקרודרמה קומית',title:'מתנשאת',who:'תפקיד ראשי: אנאבל · 10K צפיות'},
   {v:'sky',kind:'סדרה TeenNick',title:'סקיי, עונה 2',who:'בתפקיד קארין טבת'},
-  {v:'landoffire',kind:'סרט פיצ\'ר',title:'Land of Fire',who:'סרט קולנוע, שפות: ספרדית, עברית. צולם בטביליסי, גאורגיה.'},
+  {v:'friends',kind:'סדרת טלוויזיה',title:'חברות, עונה 3',who:'בתפקיד מירב · בבימוי שי בן עטר'},
+  {v:'landoffire',kind:'סרט פיצ\'ר',title:'Land of Fire',who:'סרט קולנוע בבימוי רני סער. שפות: ספרדית, עברית. צולם בטביליסי, גאורגיה.'},
   {id:'B5neE1zhXWH',p:1,ph:1,kind:'סרט פיצ\'ר',title:'אל אסדיטו (מנגל לטיני)',who:'בתפקיד נועה · מהקרנת הבכורה בסינמטק תל אביב'},
   {id:'C5DaRmQMTrw',p:1,img:'C5DaRmQMTrw-v',kind:'סרט קצר',title:'"היצירה הקוונטית"',who:'זוכת Certificate of Achievement בפסטיבל Indie Short Fest'},
-  {yt:'DxZh0O222M0',cv:'maxres1',pos:'80%',kind:'סרט קצר',title:'אהבה בלי הנחות',who:'תפקיד ראשי · קטעים מתוך הסרט'},
+  {yt:'DxZh0O222M0',img:'v-discount',kind:'סרט קצר',title:'אהבה בלי הנחות',who:'תפקיד ראשי · קטעים מתוך הסרט'},
+  {v:'thisring',kind:'סרט פסטיבלים',title:'בטבעת זו',who:'סרט קצר · תפקיד ראשי: רוני<br>TLVFest, Long Short 2018'},
+  {v:'princess',kind:'סרט קצר',title:'פורטרט של נסיכה מתוסבכת',who:'תפקיד ראשי · פסטיבל KinoTLVision 2019'},
   {v:'zvoid',kind:'סדרת רשת בינלאומית',title:'Zvoid',who:'International Web Series<br>1M Views on YouTube'},
   {id:'CGxhaTQh8_1',p:1,kind:'פארודיה נטפליקס',title:'נועה בתל אביב-​אמילי בפריז',who:'25K צפיות ברשת'},
   {v:'datecity',kind:'סרטון קומי',title:'דייט מחוץ לעיר',who:'מיליון צפיות בפייסבוק'}
@@ -402,7 +405,7 @@ const card=a=>a.v?`
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
   </a>`:a.yt?`
   <a class="vid" href="https://youtu.be/${a.yt}" data-yt="${a.yt}" data-title="${a.title.replace(/"/g,'&quot;')}" target="_blank" rel="noopener" aria-haspopup="dialog">
-    <img src="https://i.ytimg.com/vi/${a.yt}/${a.cv||'maxresdefault'}.jpg" alt="" loading="lazy"${a.pos?` style="object-position:${a.pos}"`:''}>
+    <img src="../img/${a.img}.jpg" alt="" loading="lazy">
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
   </a>`:`

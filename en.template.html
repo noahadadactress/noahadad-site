@@ -198,15 +198,18 @@ const $=id=>document.getElementById(id);
 const series=[
   {v:'underground-scene',img:'w-underground',kind:'Series by Channel Kan 11',title:'Underground 100 Shearim',who:'Scene · Role of Maya · English subtitles'},
   {v:'underground-interview',img:'w-undergroundint',kind:'Series by Channel Kan 11',title:'Underground 100 Shearim',who:'Cast interview · English subtitles'},
-  {v:'sky',img:'w-sky',kind:'Series by TeenNick',title:'Sky, Season 2',who:'Role of Karin Tevet'},
+  {v:'sky-en',img:'w-sky',kind:'Series by TeenNick',title:'Sky, Season 2',who:'Role of Karin Tevet · English subtitles'},
+  {v:'friends-en',img:'w-friends',kind:'TV series',title:'Girl Friends, Season 3',who:'Role of Merav · English subtitles<br>Directed by Shai Ben-Atar'},
   {v:'zvoid',img:'w-zvoid',kind:'International web series',title:'Zvoid',who:'In English · 1M views on YouTube'},
-  {v:'mitnaset-ep3',img:'w-mitnaseet',kind:'Micro-Dramedy',title:'Too Tall to Handle, Episode 3',who:'“Mitnaset” · Lead role: Annabelle · English subtitles'}
+  {v:'mitnaset-ep3',img:'w-mitnaseet',kind:'Micro-Dramedy',title:'Too Tall to Handle',who:'“Mitnaset” · Lead role: Annabelle · English subtitles'}
 ];
 const films=[
-  {v:'landoffire-en',img:'w-landoffire',kind:'Feature film',title:'Land of Fire',who:'In Spanish · Shot in Tbilisi, Georgia · English subtitles'},
+  {v:'landoffire-en',img:'w-landoffire',kind:'Feature film',title:'Land of Fire',who:'Directed by Rani Saar<br>In Spanish · Shot in Tbilisi, Georgia · English subtitles'},
   {id:'B5neE1zhXWH',p:1,ph:1,img:'w-asadito',kind:'Feature film',title:'El Asadito',who:'Role of Noa · Premiere at the Tel Aviv Cinematheque'},
   {id:'C5DaRmQMTrw',p:1,img:'w-quantum',kind:'Award-winning short film',title:'Quantum Creation',who:'Certificate of Achievement, Indie Short Fest<br>In English · Shot in Hamburg, Germany'},
-  {yt:'DxZh0O222M0',cc:1,kind:'Short film',title:'Love with No Discount',who:'Lead role · Scenes from the film'}
+  {yt:'DxZh0O222M0',img:'w-discount',cc:1,kind:'Short film',title:'Love with No Discount',who:'Lead role · Scenes from the film'},
+  {v:'thisring',img:'w-thisring',kind:'Short film · Official Selection',title:'With This Ring',who:'Lead role: Ronny · Scenes from the film<br>TLVFest 2018 · Long Short Film Festival 2018'},
+  {v:'princess',img:'w-princess',kind:'Short film',title:'Portrait of a Troubled Princess',who:'Lead role · KinoTLVision Kabaret Festival 2019'}
 ];
 const sketches=[
   {id:'CGxhaTQh8_1',p:1,img:'w-emily',kind:'Netflix parody',title:'Noa in Tel Aviv – Emily in Paris',who:'25K views'},
@@ -229,7 +232,7 @@ const act=[
 ];
 const card=a=>`
   <a class="vid" ${a.v?`href="../videos/${a.v}.mp4" data-v="../videos/${a.v}.mp4"`:a.yt?`href="https://youtu.be/${a.yt}" data-yt="${a.yt}"${a.cc?` data-cc="${a.cc}"`:''} target="_blank" rel="noopener"`:`href="https://www.instagram.com/${a.p?'p':'reel'}/${a.id}/" data-ig="${a.p?'p':'reel'}/${a.id}"${a.ph?' data-photo':''} target="_blank" rel="noopener"`} data-title="${a.title}" aria-haspopup="dialog">
-    <img src="${a.yt?`https://i.ytimg.com/vi/${a.yt}/maxresdefault.jpg`:`../img/${a.img||(a.v?'v-'+a.v:a.id)}.jpg`}" alt="" loading="lazy">
+    <img src="${a.yt&&!a.img?`https://i.ytimg.com/vi/${a.yt}/maxresdefault.jpg`:`../img/${a.img||(a.v?'v-'+a.v:a.id)}.jpg`}" alt="" loading="lazy">
     ${a.kind?`<span class="tag">${a.kind}</span>`:''}
     <div class="cap"><h3>${a.title}</h3><span>${a.who}</span></div>
   </a>`;
